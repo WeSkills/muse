@@ -159,7 +159,7 @@ MCP 工具清单（`get_tweet` / `get_replies` / `get_thread` / `get_xthread` /
 - **搜索靠 Nitter** —— FxEmbed 搜索已被上游停用（503），实际走公开 Nitter 实例（2026-12-19 起以 xcopy.uk 为首，支持翻页和 latest/top/media），实例会轮换/失效、结果不是完整索引；找具体内容用"读链接"最稳。双通道都挂时报"搜索不可用"，不是 0 条。
 - **上游通道会抽风** —— FxEmbed 的 profile/statuses 端点间歇 404（已加 Nitter 兜底），syndication 在 2026-12-19 实测全 403（xthread 已加 FxEmbed 兜底）；`xpost.py status` 可一眼看各通道死活。
 - 无 DM / 私密内容，只有公开内容。
-- 镜像 API 免费但限流（约 1000 次/分钟）；互动数据是抓取时刻的快照。
+- 镜像 API 免费但上游限流，保持正常请求量；互动数据是抓取时刻的快照。
 
 ## License
 
