@@ -116,11 +116,11 @@ git clone https://github.com/WeSkills/muse
 
 ```bash
 # Claude Code
-cp -r x-post-reader ~/.claude/skills/
+cp -r muse/skills/x-post-reader ~/.claude/skills/
 # Codex
-cp -r x-post-reader ~/.agents/skills/
+cp -r muse/skills/x-post-reader ~/.agents/skills/
 # DeepSeek Harness (dsh)
-cp -r x-post-reader ~/.agents/skills/
+cp -r muse/skills/x-post-reader ~/.agents/skills/
 ```
 
 **作为 MCP server（Claude Desktop / Codex / Cursor）：**
