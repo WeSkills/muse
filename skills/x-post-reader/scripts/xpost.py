@@ -485,15 +485,11 @@ def _is_twimg_media_url(url):
 
 
 # ---------------- syndication thread builder (xthread) ---------------------
-# Own implementation, stdlib only. Same public endpoints xpost already
-# uses (syndication + x.com status page), no copied code.
-# Integrated 2026-12-10 from the muse-tan / x-tweet-fetcher ideas (read
-# only, not copied): xthread rebuilds a thread, completes note tweets
-# and X Article bodies, follows quotes recursively, separates author
-# thread / quoted / ancestors / replies, and reports diagnostics.
-# --media downloads photos (small variant, max 20). Errors carry
-# machine-readable codes. Direct-network mode and browser drivers
-# were deliberately NOT taken.
+# Stdlib only. Rebuilds a thread from the syndication endpoint plus the
+# public x.com status page: completes note tweets and X Article bodies,
+# follows quotes recursively, separates author thread / quoted /
+# ancestors / replies, and reports diagnostics. Errors carry
+# machine-readable codes.
 
 SYND_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
@@ -1008,14 +1004,9 @@ def _status_line(s, full=False):
     return line
 
 
-def _cursor_hint(d):
-    c = d.get("cursor") or {}
-    if c.get("bottom"):
-        return f"(more available: --cursor {c['bottom']})"
-    return ""
-
-
 def cmd_tweet(args):
+    if not parse_ref(args.ref)[1]:
+        _fail(args, f"not an X status URL or post ID: {args.ref}", code=2)
     source, t = v1_tweet(args.ref)
     # Long-form completion: if the FxEmbed article body is empty, rebuild it
     # from the public status page; if the text looks truncated, try the page.
