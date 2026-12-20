@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.9+ (standard library only, no pip install) and outbound HTTPS access to public X mirror endpoints. The optional MCP server additionally requires the pip package mcp<2.
 metadata:
   author: WeSkills
-  version: "1.1.0"
+  version: "1.1.1"
 allowed-tools: Bash(python3 scripts/xpost.py:*) Bash(python scripts/xpost.py:*) Read
 ---
 
@@ -13,10 +13,12 @@ allowed-tools: Bash(python3 scripts/xpost.py:*) Bash(python scripts/xpost.py:*) 
 
 ## Overview
 
-Never fetch `x.com` pages directly — they are a JavaScript shell that requires
-login and returns nothing to a plain HTTP client. Use the free public mirror API
-(FxEmbed / fxtwitter) instead, with the fallbacks listed under
-Permissions & safety. No key and no login are needed.
+Do not rely on fetching `x.com` pages directly — they are a JavaScript shell
+that requires login and returns nothing useful to a plain HTTP client. Use
+the free public mirror API (FxEmbed / fxtwitter) instead, with the fallbacks
+listed under Permissions & safety (the script itself reads the public status
+page only to complete truncated long-form text). No key and no login are
+needed.
 
 ## When to use
 
@@ -83,7 +85,8 @@ python scripts/xpost.py batch urls.txt [--jobs 4]
 # fixupx/vxtwitter/fxtwitter links and short ids (e.g. /status/20) parse too
 ```
 
-`xthread` rebuilds a thread without FxEmbed, from any post in the thread:
+`xthread` rebuilds a thread from any post in the thread, primarily
+without FxEmbed (FxEmbed thread is only the fallback noted below):
 it walks up to the root via the syndication endpoint, then walks down the
 author's own self-reply chain, verifying each post through syndication.
 Other authors on the start path, quoted posts (followed recursively) and
@@ -94,9 +97,9 @@ completed). With `--json` it returns posts, ancestors, replies, quoted
 and a `diagnostics` object (`chain_ok`, `start_included`,
 `notes_completed`, `tco_remaining`, `start_page_ok`,
 `uncompleted_longform`). Exit code 2 means the input was not a status
-URL or post ID, exit code 3 means the start post was unavailable
-(`tombstone`, `http_404`, `empty_response` or `transport_error` in the
-JSON error object).
+URL or post ID, exit code 3 means the thread could not be read through
+either channel (`tombstone`, `http_404`, `empty_response` or
+`transport_error` in the JSON error object).
 
 `thread` tries FxEmbed first and falls back to `xthread` when FxEmbed
 fails or returns no posts. `tweet` completes a truncated note tweet and
@@ -123,9 +126,9 @@ shows `nitter-search` down. Syndication was returning 403 for every post
 on 2026-12-19, so `xthread` falls back to the FxEmbed thread (labelled
 PARTIAL) when the syndication rebuild fails.
 
-Replies and timeline now page automatically with the FxEmbed cursor
-(`--pages` for replies, cursor loop for timeline) instead of returning
-only the first page plus a cursor hint.
+Replies and timeline page automatically with the FxEmbed cursor
+(`--pages` for replies, cursor loop for timeline); `--cursor` resumes
+from a previous run's cursor where a command prints one.
 
 If you cannot run the script, replicate the endpoints below with your HTTP tool.
 
