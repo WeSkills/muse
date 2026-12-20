@@ -25,16 +25,12 @@ Usage:
 Environment:
   HTTP_PROXY / HTTPS_PROXY   honoured automatically (also Windows system proxy).
 
-Integrated 2026-12-10 from the muse-xkit idea (not installed as a separate
-skill): search now falls back to public Nitter instances when the FxEmbed
-search index returns 503/empty, replies/timeline page with the FxEmbed
-cursor, and `status` probes every channel. Still standard library only,
-no subprocess, no login, no API key.
-
-Integrated 2026-12-10 from the muse-tan / x-tweet-fetcher ideas (read only,
-not copied): `xthread` rebuilds a thread via syndication plus the public
-status page, completes note tweets and X Article bodies, follows quotes
-recursively, and reports diagnostics. Still standard library only.
+Read-only: HTTPS GET only, no login, no API key, no credentials read.
+Hosts: api.fxtwitter.com, api.vxtwitter.com, cdn.syndication.twimg.com,
+publish.twitter.com, x.com (public status page), the public Nitter
+instances in NITTER_INSTANCES below, and *.twimg.com for --media photo
+downloads. No local writes except --media downloads. See SKILL.md
+"Permissions & safety" for the full statement. MIT licensed.
 """
 import argparse
 import concurrent.futures
