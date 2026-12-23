@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Cathy Zhang (cathyzhang0905)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+This skill is based on cathyzhang0905/wechat-article-reader (MIT, above;
+commit ac063ec74718cf36c7716a1890d1491e25a1ae25), with captcha-marker,
+desktop-UA fast-path and meta/cover extraction ideas adapted from
+Diyforfun2026/wechat-article-skill (MIT; Copyright (c) 2026 Diyforfun2026;
+commit 6e0897be718ad55c7d1acc609aaebdb43a595e99).
+
+Modifications by WeSkills (2026-12-23): evidence grading
+(PASS/PARTIAL/FAIL/UNKNOWN), {source, evidence, results} --json envelope,
+machine-readable error codes and exit codes (2 bad input, 3 unreadable),
+cover metadata and account/author fallbacks, /s-only URL whitelist,
+second-desktop-UA single captcha retry (replacing the mobile-UA retry),
+gentler transport retries, image-post (#js_image_content) fallback,
+--meta-only mode, 50-image download cap, offline parser tests.
